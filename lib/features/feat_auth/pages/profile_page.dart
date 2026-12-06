@@ -110,7 +110,6 @@ class _ProfilePageState extends State<ProfilePage> {
 
     return Scaffold(
       backgroundColor: const Color(0xFFDDE3F1),
-      // AppBar به طور خودکار از تم سراسری main.dart پیروی می‌کند
       appBar: AppBar(title: const Text('پروفایل کاربری')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
