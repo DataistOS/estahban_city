@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "estahban_city — Auth & Marketplace States",
+    "subtitle": "Unauthenticated vs authenticated sessions, active tab navigation, and listing lifecycle states",
+    "output": "docs/architecture/archify/html/04-states.html"
+  },
+  "components": [
+    {
+      "id": "guest_state",
+      "type": "external",
+      "label": "Guest / Unauthenticated",
+      "sublabel": "Read-only browse & login_page",
+      "pos": [
+        50,
+        195
+      ],
+      "size": [
+        215,
+        65
+      ],
+      "tag": "guest"
+    },
+    {
+      "id": "auth_session",
+      "type": "security",
+      "label": "Authenticated Session",
+      "sublabel": "auth_provider, auth_service & profile",
+      "pos": [
+        330,
+        115
+      ],
+      "size": [
+        220,
+        65
+      ],
+      "tag": "signed in"
+    },
+    {
+      "id": "nav_shell_state",
+      "type": "frontend",
+      "label": "Main Navigation Shell",
+      "sublabel": "main_navigation_page tab state",
+      "pos": [
+        330,
+        290
+      ],
+      "size": [
+        225,
+        65
+      ],
+      "tag": "navigation"
+    },
+    {
+      "id": "listings_state",
+      "type": "database",
+      "label": "Active & Own Listings",
+      "sublabel": "category_service, post_service & my_posts",
+      "pos": [
+        615,
+        195
+      ],
+      "size": [
+        225,
+        65
+      ],
+      "tag": "listings"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Session & Marketplace States",
+      "wraps": [
+        "guest_state",
+        "auth_session",
+        "nav_shell_state",
+        "listings_state"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "guest_state",
+      "to": "auth_session",
+      "label": "sign in",
+      "variant": "emphasis",
+      "labelDy": -26
+    },
+    {
+      "from": "guest_state",
+      "to": "nav_shell_state",
+      "label": "browse tabs",
+      "variant": "dashed"
+    },
+    {
+      "from": "auth_session",
+      "to": "listings_state",
+      "label": "create & manage",
+      "variant": "emphasis",
+      "labelAt": [
+        632,
+        192
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Session-Gated Actions",
+      "items": [
+        "auth_provider coordinates authentication state across login, profile, and post creation flows",
+        "main_navigation_page keeps top-level marketplace tabs coordinated with user session status"
+      ]
+    }
+  ]
+}

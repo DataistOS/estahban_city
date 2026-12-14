@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "estahban_city — System Context & Boundaries",
+    "subtitle": "Estahban local marketplace & classifieds Flutter app within Dataist auth and ecosystem services",
+    "output": "docs/architecture/archify/html/01-context.html"
+  },
+  "components": [
+    {
+      "id": "ec_citizen",
+      "type": "external",
+      "label": "Estahban Citizen",
+      "sublabel": "Post, browse, search & connect",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        210,
+        65
+      ],
+      "tag": "actor"
+    },
+    {
+      "id": "ec_flutter_app",
+      "type": "frontend",
+      "label": "estahban_city Flutter App",
+      "sublabel": "Auth, posts, search, main & about",
+      "pos": [
+        315,
+        200
+      ],
+      "size": [
+        225,
+        65
+      ],
+      "tag": "marketplace ui"
+    },
+    {
+      "id": "dataist_auth_api",
+      "type": "backend",
+      "label": "Dataist Auth & Backend",
+      "sublabel": "User sessions, listings & categories",
+      "pos": [
+        610,
+        115
+      ],
+      "size": [
+        225,
+        65
+      ],
+      "tag": "platform api"
+    },
+    {
+      "id": "ecosystem_links",
+      "type": "cloud",
+      "label": "Estahban Man & Services",
+      "sublabel": "Super app, Nextcloud, Uptime Kuma & web",
+      "pos": [
+        610,
+        290
+      ],
+      "size": [
+        235,
+        65
+      ],
+      "tag": "ecosystem"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "estahban_city Client Boundary",
+      "wraps": [
+        "ec_flutter_app"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "ec_citizen",
+      "to": "ec_flutter_app",
+      "label": "browse & publish",
+      "variant": "emphasis"
+    },
+    {
+      "from": "ec_flutter_app",
+      "to": "dataist_auth_api",
+      "label": "auth & listings",
+      "variant": "emphasis",
+      "labelAt": [
+        585,
+        96
+      ]
+    },
+    {
+      "from": "ec_flutter_app",
+      "to": "ecosystem_links",
+      "label": "super app & links",
+      "variant": "dashed",
+      "labelAt": [
+        629,
+        282
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Local Classifieds in DataistOS",
+      "items": [
+        "Connects buyers and sellers across Estahban categories with verified profiles",
+        "Integrates with Dataist authentication and surrounding community/service touchpoints"
+      ]
+    }
+  ]
+}

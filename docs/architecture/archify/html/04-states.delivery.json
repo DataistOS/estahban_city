@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "29514c63-d022-4fd4-b44f-116ce1e8bd3b",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/hadi/5ec0ndbr42n/biological_system/nervous_system/central_nervous_system/brain/mind/memory/founder_loc/ftdc_ir/srv_repositories/estahban_city/docs/architecture/archify/json/04-states.architecture.json",
+  "output": "/home/hadi/5ec0ndbr42n/biological_system/nervous_system/central_nervous_system/brain/mind/memory/founder_loc/ftdc_ir/srv_repositories/estahban_city/docs/architecture/archify/html/04-states.html",
+  "specification": {
+    "sha256": "dc303e56c006b5a3728daaec0fe1f0f6761a94fe779c102b46e60e44ab704ce1",
+    "bytes": 2519
+  },
+  "artifact": {
+    "sha256": "ae4ed3b7222f57b89f865db0fd92b2408391395c3564ad996365cbb61b4d1da5",
+    "bytes": 934022
+  }
+}

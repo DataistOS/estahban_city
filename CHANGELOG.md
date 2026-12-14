@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.6] - 2026-12-14
+
+### Added
+- Added the Archify architecture build pipeline (`docs/architecture/archify/archify-build.sh`) with Google-style English comments to validate and deliver architecture JSON views into HTML artifacts and generate `index.html`.
+- Added five validated Archify architecture views for `estahban_city`: `01-context`, `02-structure`, `03-flows`, `04-states`, and `estahban_city`.
+
 ## [0.7.5] - 2026-12-06
 
 ### Added

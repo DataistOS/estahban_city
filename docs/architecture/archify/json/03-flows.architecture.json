@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "estahban_city — Browse, Search & Publish Flow",
+    "subtitle": "Navigating home/categories, searching with history, inspecting posts, and creating listings",
+    "output": "docs/architecture/archify/html/03-flows.html"
+  },
+  "components": [
+    {
+      "id": "browse_cats",
+      "type": "frontend",
+      "label": "Home & Categories",
+      "sublabel": "home_page, categories & category_posts",
+      "pos": [45, 195],
+      "size": [225, 65],
+      "tag": "browse"
+    },
+    {
+      "id": "search_flow",
+      "type": "backend",
+      "label": "Search & History",
+      "sublabel": "search_page & search_history_service",
+      "pos": [335, 195],
+      "size": [225, 65],
+      "tag": "search"
+    },
+    {
+      "id": "post_detail_flow",
+      "type": "frontend",
+      "label": "Post Detail & Seller",
+      "sublabel": "post_detail_page & profile context",
+      "pos": [625, 115],
+      "size": [225, 65],
+      "tag": "inspect"
+    },
+    {
+      "id": "create_my_posts",
+      "type": "database",
+      "label": "Create & My Posts",
+      "sublabel": "create_post_page, my_posts & post_service",
+      "pos": [625, 290],
+      "size": [230, 65],
+      "tag": "publish"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Marketplace User Journeys",
+      "wraps": ["browse_cats", "search_flow", "post_detail_flow", "create_my_posts"]
+    }
+  ],
+  "connections": [
+    {
+      "from": "browse_cats",
+      "to": "search_flow",
+      "label": "query & history",
+      "variant": "emphasis",
+      "labelDy": -26
+    },
+    {
+      "from": "search_flow",
+      "to": "post_detail_flow",
+      "label": "open listing",
+      "variant": "emphasis",
+      "labelAt": [590, 96]
+    },
+    {
+      "from": "browse_cats",
+      "to": "create_my_posts",
+      "label": "post & manage",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "End-to-End Classifieds Flows",
+      "items": [
+        "Users explore categories and filtered lists or run searches backed by search_history_service",
+        "Authenticated users publish new posts, view post details, and manage their own listings"
+      ]
+    }
+  ]
+}

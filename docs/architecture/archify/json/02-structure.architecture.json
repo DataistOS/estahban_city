@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "estahban_city — Feature & Module Structure",
+    "subtitle": "Core widgets, auth provider/feature, posts/search/main/about features, and brand/service assets",
+    "output": "docs/architecture/archify/html/02-structure.html"
+  },
+  "components": [
+    {
+      "id": "ec_auth_mod",
+      "type": "security",
+      "label": "feat_auth & auth_provider",
+      "sublabel": "login, profile, auth_service & provider",
+      "pos": [45, 120],
+      "size": [230, 65],
+      "tag": "auth"
+    },
+    {
+      "id": "ec_posts_mod",
+      "type": "backend",
+      "label": "feat_posts",
+      "sublabel": "category/post models, services & 6 pages",
+      "pos": [340, 120],
+      "size": [235, 65],
+      "tag": "posts"
+    },
+    {
+      "id": "ec_search_main",
+      "type": "frontend",
+      "label": "feat_search, main & about",
+      "sublabel": "search + history, nav shell & about_us",
+      "pos": [640, 120],
+      "size": [235, 65],
+      "tag": "navigation"
+    },
+    {
+      "id": "ec_core_widgets",
+      "type": "backend",
+      "label": "core/widgets & main.dart",
+      "sublabel": "App entry & reusable UI building blocks",
+      "pos": [195, 295],
+      "size": [230, 65],
+      "tag": "core"
+    },
+    {
+      "id": "ec_brand_assets",
+      "type": "database",
+      "label": "assets/images",
+      "sublabel": "App, social, Nextcloud & Uptime logos",
+      "pos": [495, 295],
+      "size": [230, 65],
+      "tag": "assets"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "estahban_city Codebase Layout",
+      "wraps": ["ec_auth_mod", "ec_posts_mod", "ec_search_main", "ec_core_widgets", "ec_brand_assets"]
+    }
+  ],
+  "connections": [
+    {
+      "from": "ec_auth_mod",
+      "to": "ec_posts_mod",
+      "label": "session state",
+      "variant": "emphasis",
+      "labelAt": [310, 96]
+    },
+    {
+      "from": "ec_posts_mod",
+      "to": "ec_search_main",
+      "label": "listings & nav",
+      "variant": "emphasis",
+      "labelAt": [610, 96]
+    },
+    {
+      "from": "ec_core_widgets",
+      "to": "ec_posts_mod",
+      "label": "shared UI",
+      "variant": "dashed"
+    },
+    {
+      "from": "ec_search_main",
+      "to": "ec_brand_assets",
+      "label": "service & social icons",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Modular Feature Layout",
+      "items": [
+        "Separates authentication and profile management (feat_auth + auth_provider) from listings (feat_posts)",
+        "Keeps search history, main navigation, and about/service logos organized cleanly"
+      ]
+    }
+  ]
+}

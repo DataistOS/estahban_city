@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "estahban_city — Architecture Overview",
+    "subtitle": "Flutter classifieds and local marketplace for Estahban within the Dataist ecosystem",
+    "output": "docs/architecture/archify/html/estahban_city.html"
+  },
+  "components": [
+    {
+      "id": "ec_identity_layer",
+      "type": "security",
+      "label": "Auth & Citizen Profile",
+      "sublabel": "feat_auth · auth_provider · profile",
+      "pos": [60, 180],
+      "size": [225, 65],
+      "tag": "identity"
+    },
+    {
+      "id": "ec_market_core",
+      "type": "backend",
+      "label": "Posts, Search & Services",
+      "sublabel": "categories, posts, search & history",
+      "pos": [365, 180],
+      "size": [225, 65],
+      "tag": "marketplace"
+    },
+    {
+      "id": "ec_citizen_ui",
+      "type": "frontend",
+      "label": "Estahban Citizen UI",
+      "sublabel": "Flutter pages, main nav & about_us",
+      "pos": [670, 180],
+      "size": [225, 65],
+      "tag": "client"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "estahban_city End-to-End Architecture",
+      "wraps": ["ec_identity_layer", "ec_market_core", "ec_citizen_ui"]
+    }
+  ],
+  "connections": [
+    {
+      "from": "ec_identity_layer",
+      "to": "ec_market_core",
+      "label": "verify & post",
+      "variant": "emphasis"
+    },
+    {
+      "from": "ec_market_core",
+      "to": "ec_citizen_ui",
+      "label": "render listings",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Estahban Community Exchange",
+      "items": [
+        "Provides category browsing, search with history, post details, and seller/user post management",
+        "Connects citizens with Dataist authentication and broader Estahban ecosystem services"
+      ]
+    }
+  ]
+}
